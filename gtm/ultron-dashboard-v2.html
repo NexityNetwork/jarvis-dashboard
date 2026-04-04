@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultron — AI Sales & Ops Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(218, 78, 36, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .accent-gradient {
+            background: linear-gradient(135deg, #DA4E24 0%, #ff6b3d 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #DA4E24 0%, #ff8f6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow {
+            box-shadow: 0 0 60px rgba(218, 78, 36, 0.15);
+        }
+
+        .metric-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.1s; }
+        .metric-card:nth-child(2) { animation-delay: 0.2s; }
+        .metric-card:nth-child(3) { animation-delay: 0.3s; }
+        .metric-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.5s; }
+        .feature-card:nth-child(2) { animation-delay: 0.6s; }
+        .feature-card:nth-child(3) { animation-delay: 0.7s; }
+
+        .pricing-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.8s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.9s; }
+        .pricing-card:nth-child(3) { animation-delay: 1.0s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse 2s ease-out infinite;
+            border: 2px solid rgba(218, 78, 36, 0.3);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(218, 78, 36, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="min-h-screen grid-pattern overflow-x-hidden">
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center px-6 py-20">
+        <div class="hero-glow"></div>
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8">
+                <span class="w-2 h-2 rounded-full accent-gradient animate-pulse"></span>
+                <span class="text-sm text-gray-400">Now in beta</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+                <span class="text-white">Ultron</span>
+                <span class="text-gray-500">—</span>
+                <span class="text-gradient">AI Sales & Ops Engine</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Autonomous prospecting, intelligent outreach, and revenue intelligence in one powerful platform.
+            </p>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="px-6 py-12">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div class="metric-card glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                <div class="text-gray-400 text-sm mb-2">MRR</div>
+                <div class="text-3xl md:text-4xl font-bold text-white">$48K</div>
+                <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    +12% this month
+                </div>
+            </div>
+            <div class="metric-card glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                <div class="text-gray-400 text-sm mb-2">Leads</div>
+                <div class="text-3xl md:text-4xl font-bold text-white">142</div>
+                <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    +28% vs last week
+                </div>
+            </div>
+            <div class="metric-card glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                <div class="text-gray-400 text-sm mb-2">Meetings</div>
+                <div class="text-3xl md:text-4xl font-bold text-white">23</div>
+                <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    +8 booked today
+                </div>
+            </div>
+            <div class="metric-card glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                <div class="text-gray-400 text-sm mb-2">Pipeline</div>
+                <div class="text-3xl md:text-4xl font-bold text-white">$885K</div>
+                <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    +$156K new
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="px-6 py-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Powerful Features</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Everything you need to scale your go-to-market engine</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="feature-card glass glass-hover rounded-2xl p-8 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl accent-gradient flex items-center justify-center mb-6 glow">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Autonomous Prospecting</h3>
+                    <p class="text-gray-400 leading-relaxed">AI-powered lead discovery that continuously scans millions of data points to find your ideal customers.</p>
+                </div>
+
+                <div class="feature-card glass glass-hover rounded-2xl p-8 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl accent-gradient flex items-center justify-center mb-6 glow">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI Outreach</h3>
+                    <p class="text-gray-400 leading-relaxed">Personalized multi-channel campaigns that write themselves and optimize for maximum engagement.</p>
+                </div>
+
+                <div class="feature-card glass glass-hover rounded-2xl p-8 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl accent-gradient flex items-center justify-center mb-6 glow">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Revenue Intelligence</h3>
+                    <p class="text-gray-400 leading-relaxed">Real-time analytics and forecasting that predict pipeline health before deals slip.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="px-6 py-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Simple Pricing</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Choose the plan that fits your growth stage</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="pricing-card glass glass-hover rounded-2xl p-8 transition-all duration-300">
+                    <div class="text-gray-400 text-sm mb-2">Starter</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-bold">$99</span>
+                        <span class="text-gray-500">/mo</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            500 leads/mo
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Email sequences
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Basic analytics
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-gray-700 text-white font-medium hover:border-[#DA4E24] hover:text-[#DA4E24] transition-all">
+                        Get Started
+                    </button>
+                </div>
+
+                <div class="pricing-card glass rounded-2xl p-8 transition-all duration-300 relative border-[#DA4E24]/30 glow">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span class="accent-gradient text-white text-xs font-semibold px-3 py-1 rounded-full">Popular</span>
+                    </div>
+                    <div class="text-gray-400 text-sm mb-2">Growth</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-bold">$299</span>
+                        <span class="text-gray-500">/mo</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            5,000 leads/mo
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Multi-channel outreach
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            AI personalization
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Advanced analytics
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl accent-gradient text-white font-medium hover:opacity-90 transition-all">
+                        Get Started
+                    </button>
+                </div>
+
+                <div class="pricing-card glass glass-hover rounded-2xl p-8 transition-all duration-300">
+                    <div class="text-gray-400 text-sm mb-2">Enterprise</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-bold">Custom</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Unlimited leads
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Dedicated infrastructure
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            White-glove onboarding
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-[#DA4E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            24/7 support
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-gray-700 text-white font-medium hover:border-[#DA4E24] hover:text-[#DA4E24] transition-all">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="px-6 py-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded accent-gradient"></div>
+                <span class="font-semibold">Ultron</span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                © 2025 Ultron AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
